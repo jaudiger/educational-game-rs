@@ -73,3 +73,38 @@ fn persist_changed_settings(
         );
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use bevy::prelude::*;
+
+    use crate::data::{
+        GameSettings, PersistedSettings, PersistencePaths, PersistenceStatus, ProductionSettings,
+        SettingsChanged,
+    };
+
+    use super::persist_changed_settings;
+
+    #[test]
+    fn settings_changed_message_writes_current_settings() {
+        let directory = tempfile::tempdir().unwrap();
+        let settings = GameSettings {
+            music_volume: 0.35,
+            ..default()
+        };
+        let mut app = App::new();
+        app.add_message::<SettingsChanged>()
+            .insert_resource(settings)
+            .insert_resource(ProductionSettings::default())
+            .insert_resource(PersistencePaths::in_directory(directory.path()))
+            .init_resource::<PersistenceStatus>()
+            .add_systems(Update, persist_changed_settings);
+        app.world_mut().write_message(SettingsChanged);
+
+        app.update();
+
+        let bytes = std::fs::read(directory.path().join("settings.json")).unwrap();
+        let persisted: PersistedSettings = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(persisted.music_volume, 0.35);
+    }
+}
