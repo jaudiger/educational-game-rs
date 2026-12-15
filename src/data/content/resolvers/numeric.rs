@@ -53,7 +53,7 @@ impl NumericInputTemplate {
         );
 
         let question_visual = if self.with_grid {
-            Some(QuestionVisual::MultiplicationGrid { rows: a, cols: b })
+            Some(QuestionVisual::MultiplicationGrid { rows: b, cols: a })
         } else {
             None
         };
@@ -68,7 +68,7 @@ impl NumericInputTemplate {
                     multiplier: b,
                 }
             } else {
-                ExplanationVisual::MultiplicationGrid { rows: a, cols: b }
+                ExplanationVisual::MultiplicationGrid { rows: b, cols: a }
             }),
             question_visual,
         }
@@ -98,7 +98,7 @@ mod tests {
         assert_eq!(definition.correct_answer, 120);
         assert!(matches!(
             definition.explanation_visual,
-            Some(ExplanationVisual::MultiplicationGrid { rows: 12, cols: 10 })
+            Some(ExplanationVisual::MultiplicationGrid { rows: 10, cols: 12 })
         ));
         assert_eq!(definition.question_visual, None);
         assert!(matches!(
@@ -124,7 +124,7 @@ mod tests {
         ));
         assert!(matches!(
             definition.question_visual,
-            Some(QuestionVisual::MultiplicationGrid { rows: 12, cols: 10 })
+            Some(QuestionVisual::MultiplicationGrid { rows: 10, cols: 12 })
         ));
         assert!(matches!(
             definition.explanation.placeholders[1].value,

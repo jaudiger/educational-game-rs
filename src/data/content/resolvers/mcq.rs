@@ -311,16 +311,16 @@ impl McqTemplate {
             }
         } else {
             ExplanationVisual::MultiplicationGrid {
-                rows: a as u32,
-                cols: b as u32,
+                rows: b as u32,
+                cols: a as u32,
             }
         };
 
         #[allow(clippy::cast_sign_loss)]
         let question_visual = if self.with_grid {
             Some(QuestionVisual::MultiplicationGrid {
-                rows: a as u32,
-                cols: b as u32,
+                rows: b as u32,
+                cols: a as u32,
             })
         } else {
             None
@@ -513,11 +513,11 @@ mod tests {
         assert_correct_choice(&definition, "12");
         assert!(matches!(
             definition.explanation_visual,
-            Some(ExplanationVisual::MultiplicationGrid { rows: 3, cols: 4 })
+            Some(ExplanationVisual::MultiplicationGrid { rows: 4, cols: 3 })
         ));
         assert!(matches!(
             definition.question_visual,
-            Some(QuestionVisual::MultiplicationGrid { rows: 3, cols: 4 })
+            Some(QuestionVisual::MultiplicationGrid { rows: 4, cols: 3 })
         ));
     }
 
